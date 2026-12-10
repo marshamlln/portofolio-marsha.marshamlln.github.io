@@ -158,6 +158,23 @@
     .project-tags { color: #9a7e83; font-size: .72rem; }
     .project-link { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--blush); color: var(--pink-dark); font-weight: 700; transition: transform .2s; }
     .project-link:hover { transform: rotate(45deg); }
+    .project-actions { display: flex; align-items: center; gap: 7px; }
+    .project-details-trigger { min-height: 34px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 11px; border: 0; border-radius: 999px; background: var(--blush); color: var(--pink-dark); font: inherit; font-size: .73rem; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; }
+    .project-details-trigger:hover { background: #ffd5dd; transform: translateY(-2px); }
+    .project-details-trigger:focus-visible, .project-dialog-close:focus-visible { outline: 3px solid #cb7488; outline-offset: 3px; }
+    .project-dialog { position: fixed; width: min(920px, calc(100% - 32px)); max-width: none; max-height: min(90vh, 900px); padding: clamp(22px, 4vw, 40px); overflow: auto; border: 1px solid rgba(225,193,194,.72); border-radius: 24px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 80px rgba(73,54,58,.24); }
+    .project-dialog::backdrop { background: rgba(48,36,43,.56); backdrop-filter: blur(5px); }
+    .project-dialog-header { position: relative; padding-right: 48px; }
+    .project-dialog-header h2 { margin: 8px 0 10px; font-size: clamp(1.8rem, 5vw, 2.6rem); }
+    .project-dialog-role { margin: 0 0 15px; color: var(--pink-dark); font-size: .85rem; font-weight: 700; }
+    .project-dialog-description { max-width: 760px; margin: 0 0 20px; color: var(--muted); }
+    .project-dialog-tech { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .project-dialog-tech span { padding: 6px 10px; border-radius: 999px; background: var(--lavender); color: #78689a; font-size: .76rem; font-weight: 700; }
+    .project-dialog-gallery { display: grid; gap: 18px; }
+    .project-dialog-gallery figure { margin: 0; overflow: hidden; border: 1px solid #eee4e2; border-radius: 16px; background: #fff; }
+    .project-dialog-gallery img { width: 100%; height: auto; max-height: 70vh; display: block; object-fit: contain; background: #f3f7fc; }
+    .project-dialog-gallery figcaption { padding: 10px 14px; color: var(--muted); font-size: .8rem; }
+    .project-dialog-close { position: absolute; top: 0; right: 0; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #efdcdf; border-radius: 50%; background: #fff; color: var(--ink); font-size: 1.4rem; cursor: pointer; }
 
     .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
     .skills-copy p { max-width: 430px; color: var(--muted); }
@@ -230,6 +247,9 @@
       .project-grid { grid-template-columns: 1fr; gap: 17px; }
       .project-cover { min-height: 205px; }
       .project-info p { min-height: 0; }
+      .project-dialog { width: calc(100% - 20px); max-height: 92vh; padding: 22px 16px; border-radius: 20px; }
+      .project-dialog-gallery { gap: 12px; }
+      .project-dialog-gallery figcaption { padding: 9px 11px; }
       .skills-layout { gap: 22px; }
       .skill-list { gap: 9px; }
       .skill { padding: 12px 10px; font-size: .79rem; }
@@ -261,7 +281,7 @@
         <div class="hero-copy">
           <div class="availability"><span aria-hidden="true"></span> Mahasiswa tingkat akhir · USB YPKP Bandung</div>
           <div class="eyebrow">Halo, aku Marsha!</div>
-          <h1>WEB Developer <em>yang lagi terus belajar.</em></h1>
+          <h1>Junior WEB Developer <em>yang lagi terus belajar.</em></h1>
           <p>Mahasiswa tingkat akhir Teknik Informatika dan junior web developer yang berfokus pada backend serta sistem informasi.</p>
           <div class="button-row">
             <a class="button button-primary" href="#karya">Lihat karya <span aria-hidden="true">&#x2198;&#xFE0E;</span></a>
@@ -313,13 +333,13 @@
         <div class="project-grid">
           <article class="project-card reveal">
             <div class="project-cover has-image">
-              <img src="simantra-interface.jpg" alt="Tangkapan layar halaman utama SIMANTRA, sistem informasi magang Provinsi Jawa Barat" loading="lazy" decoding="async">
+              <img src="simantra-dashboard-participant-public.jpg" alt="Dashboard peserta SIMANTRA dengan progres magang dan biodata mahasiswa" loading="lazy" decoding="async">
               <span class="project-index">PROJECT 01</span>
             </div>
             <div class="project-info">
               <h3>SIMANTRA</h3>
-              <p>Sistem informasi magang di Biro Umum Setda Provinsi Jawa Barat. Saya menangani backend Laravel untuk pendaftaran dan dashboard dengan role peserta magang, admin per biro, dan super admin.</p>
-              <div class="project-meta"><span class="project-tags">Backend Developer · Laravel</span><a class="project-link" href="#kontak" aria-label="Tanya tentang proyek SIMANTRA">&#x2197;&#xFE0E;</a></div>
+              <p>Sistem informasi magang di Biro Umum Setda Provinsi Jawa Barat. Aku menangani backend Laravel untuk pendaftaran dan dashboard dengan role peserta magang, admin per biro, dan super admin.</p>
+              <div class="project-meta"><span class="project-tags">Backend Developer · Laravel</span><div class="project-actions"><button class="project-details-trigger" type="button" data-project="simantra">Lihat detail <span aria-hidden="true">&#x2197;&#xFE0E;</span></button></div></div>
             </div>
           </article>
           <article class="project-card reveal">
@@ -330,7 +350,7 @@
             <div class="project-info">
               <h3>HRIS IBP</h3>
               <p>Mengembangkan backend HRIS untuk PT Inti Bumi Perkasa, dengan halaman karyawan dan direktur sebagai super admin, validasi absensi berdasarkan jangkauan koordinat kantor, serta chatbot sederhana seputar kantor.</p>
-              <div class="project-meta"><span class="project-tags">Backend Developer · Laravel · HRIS</span><a class="project-link" href="#kontak" aria-label="Tanya tentang proyek HRIS IBP">&#x2197;&#xFE0E;</a></div>
+              <div class="project-meta"><span class="project-tags">Backend Developer · Laravel · HRIS</span><div class="project-actions"><button class="project-details-trigger" type="button" data-project="hris-ibp">Lihat detail <span aria-hidden="true">&#x2197;&#xFE0E;</span></button></div></div>
             </div>
           </article>
           <article class="project-card reveal">
@@ -340,8 +360,8 @@
             </div>
             <div class="project-info">
               <h3>HRIS — Capstone Project</h3>
-              <p>Proyek full-stack HRIS dengan fitur lowongan magang dan role intern, karyawan, HRD, serta manager. Saya berkontribusi di sisi frontend menggunakan Next.js 16, React 19, TypeScript, dan Tailwind CSS 4; backend-nya menggunakan NestJS 11, PostgreSQL, dan Prisma.</p>
-              <div class="project-meta"><span class="project-tags">Frontend Developer · Next.js · React · TypeScript</span><a class="project-link" href="https://github.com/HRIS-Capstone-app/HRIS-app.git" target="_blank" rel="noopener noreferrer" aria-label="Lihat repository HRIS Capstone di GitHub">&#x2197;&#xFE0E;</a></div>
+              <p>Proyek full-stack HRIS dengan fitur lowongan magang dan role intern, karyawan, HRD, serta manager. Aku berkontribusi di sisi frontend menggunakan Next.js 16, React 19, TypeScript, dan Tailwind CSS 4; backend-nya menggunakan NestJS 11, PostgreSQL, dan Prisma.</p>
+              <div class="project-meta"><span class="project-tags">Frontend Developer · Next.js · React · TypeScript</span><div class="project-actions"><button class="project-details-trigger" type="button" data-project="hris-capstone">Lihat detail <span aria-hidden="true">&#x2197;&#xFE0E;</span></button><a class="project-link" href="https://github.com/HRIS-Capstone-app/HRIS-app.git" target="_blank" rel="noopener noreferrer" aria-label="Lihat repository HRIS Capstone di GitHub">&#x2197;&#xFE0E;</a></div></div>
             </div>
           </article>
         </div>
@@ -353,7 +373,7 @@
         <div class="skills-copy reveal">
           <div class="eyebrow">Teknologi &amp; keahlian</div>
           <h2>Web dan mobile,<br>terus berkembang.</h2>
-          <p>Berbekal pengalaman backend dan minat pada pengembangan aplikasi web maupun mobile, saya terus memperdalam kemampuan lewat proyek nyata.</p>
+          <p>Berbekal pengalaman backend dan minat pada pengembangan aplikasi web maupun mobile, aku terus memperdalam kemampuan lewat proyek nyata.</p>
         </div>
         <div class="skill-list reveal" aria-label="Daftar keahlian">
           <div class="skill"><span class="skill-icon">🐘</span> PHP</div>
@@ -382,6 +402,18 @@
         </div>
       </div>
     </section>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+      <div class="project-dialog-header">
+        <button class="project-dialog-close" type="button" aria-label="Tutup detail proyek">×</button>
+        <div class="eyebrow">Detail proyek</div>
+        <h2 id="project-dialog-title"></h2>
+        <p class="project-dialog-role" id="project-dialog-role"></p>
+        <p class="project-dialog-description" id="project-dialog-description"></p>
+        <div class="project-dialog-tech" id="project-dialog-tech" aria-label="Teknologi proyek"></div>
+      </div>
+      <div class="project-dialog-gallery" id="project-dialog-gallery"></div>
+    </dialog>
   </main>
 
   <footer class="site-footer">
@@ -432,6 +464,75 @@
         window.location.href = "mailto:" + email;
         showToast("Membuka aplikasi email kamu…");
       }
+    });
+
+    const projectDialog = document.querySelector("#project-dialog");
+    const projectDialogTitle = document.querySelector("#project-dialog-title");
+    const projectDialogRole = document.querySelector("#project-dialog-role");
+    const projectDialogDescription = document.querySelector("#project-dialog-description");
+    const projectDialogTech = document.querySelector("#project-dialog-tech");
+    const projectDialogGallery = document.querySelector("#project-dialog-gallery");
+    const projectDetails = {
+      simantra: {
+        title: "SIMANTRA",
+        role: "Backend Developer · Laravel",
+        description: "Sistem informasi magang untuk Biro Umum Setda Provinsi Jawa Barat. Aku mengerjakan backend Laravel untuk alur pendaftaran dan pengelolaan magang, dengan dashboard peserta, admin per biro, dan super admin. Peserta dapat melihat progres magang, sementara admin mengelola pengajuan dan data magang.",
+        technologies: ["Laravel", "PHP", "MySQL"],
+        images: [
+          { src: "simantra-dashboard-participant-public.jpg", alt: "Dashboard peserta SIMANTRA menampilkan progres magang dan biodata; nomor identitas pribadi disamarkan", caption: "Dashboard peserta magang" },
+          { src: "simantra-dashboard-admin.jpg", alt: "Dashboard super admin SIMANTRA menampilkan ringkasan pengajuan, peserta aktif, magang selesai, dan kuota biro", caption: "Dashboard super admin" },
+          { src: "simantra-team.jpg", alt: "Foto Marsha bersama rekan-rekan magang di Biro Umum Setda Jawa Barat", caption: "Foto bersama saat magang di Biro Umum Setda Jawa Barat" }
+        ]
+      },
+      "hris-ibp": {
+        title: "HRIS IBP",
+        role: "Backend Developer · Laravel",
+        description: "HRIS untuk PT Inti Bumi Perkasa dengan halaman karyawan dan direktur sebagai super admin. Aku menangani backend, termasuk validasi absensi berdasarkan jarak dari koordinat kantor serta chatbot sederhana untuk pertanyaan seputar kantor.",
+        technologies: ["Laravel", "PHP", "HRIS"],
+        images: [
+          { src: "hris-ibp-interface.png", alt: "Halaman login HRIS IBP untuk PT Inti Bumi Perkasa", caption: "Halaman login HRIS IBP" }
+        ]
+      },
+      "hris-capstone": {
+        title: "HRIS — Capstone Project",
+        role: "Frontend Developer · Full-stack project",
+        description: "Proyek full-stack HRIS dengan fitur lowongan magang dan role intern, karyawan, HRD, serta manager. Aku berkontribusi di frontend menggunakan Next.js 16, React 19, TypeScript, dan Tailwind CSS 4. Backend menggunakan NestJS 11, PostgreSQL, dan Prisma.",
+        technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "NestJS 11", "PostgreSQL", "Prisma"],
+        images: [
+          { src: "hris-capstone-interface.png", alt: "Halaman utama HRIS Portal dengan program magang dan lowongan karier", caption: "Halaman utama HRIS Portal" }
+        ]
+      }
+    };
+
+    document.querySelectorAll(".project-details-trigger").forEach((button) => {
+      button.addEventListener("click", () => {
+        const project = projectDetails[button.dataset.project];
+        projectDialogTitle.textContent = project.title;
+        projectDialogRole.textContent = project.role;
+        projectDialogDescription.textContent = project.description;
+        projectDialogTech.replaceChildren(...project.technologies.map((technology) => {
+          const tag = document.createElement("span");
+          tag.textContent = technology;
+          return tag;
+        }));
+        projectDialogGallery.replaceChildren(...project.images.map((image) => {
+          const figure = document.createElement("figure");
+          const img = document.createElement("img");
+          const caption = document.createElement("figcaption");
+          img.src = image.src;
+          img.alt = image.alt;
+          img.loading = "lazy";
+          caption.textContent = image.caption;
+          figure.append(img, caption);
+          return figure;
+        }));
+        projectDialog.showModal();
+      });
+    });
+
+    projectDialog.querySelector(".project-dialog-close").addEventListener("click", () => projectDialog.close());
+    projectDialog.addEventListener("click", (event) => {
+      if (event.target === projectDialog) projectDialog.close();
     });
 
     const revealItems = document.querySelectorAll(".reveal");
