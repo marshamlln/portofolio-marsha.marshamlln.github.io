@@ -154,6 +154,7 @@
     .project-index { position: absolute; top: 17px; left: 18px; color: rgba(73,54,58,.52); font-size: .7rem; font-weight: 700; letter-spacing: .08em; }
     .project-info { padding: 21px 22px 23px; }
     .project-info h3 { margin-bottom: 7px; font-size: 1.28rem; }
+    .project-status { display: inline-flex; margin: 0 0 9px; padding: 4px 10px; border-radius: 999px; background: var(--yellow); color: #806b36; font-size: .72rem; font-weight: 700; }
     .project-info p { min-height: 50px; margin-bottom: 17px; color: var(--muted); font-size: .86rem; }
     .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .project-tags { color: #9a7e83; font-size: .72rem; }
@@ -168,10 +169,13 @@
     .project-dialog-header { position: relative; padding-right: 48px; }
     .project-dialog-header h2 { margin: 8px 0 10px; font-size: clamp(1.8rem, 5vw, 2.6rem); }
     .project-dialog-role { margin: 0 0 15px; color: var(--pink-dark); font-size: .85rem; font-weight: 700; }
+    .project-dialog-status { margin: 0 0 12px; }
+    .project-dialog-status[hidden] { display: none; }
     .project-dialog-description { max-width: 760px; margin: 0 0 20px; color: var(--muted); }
     .project-dialog-tech { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .project-dialog-tech span { padding: 6px 10px; border-radius: 999px; background: var(--lavender); color: #78689a; font-size: .76rem; font-weight: 700; }
     .project-dialog-gallery { display: grid; gap: 18px; }
+    .project-dialog-gallery.is-dense { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .project-dialog-gallery figure { margin: 0; overflow: hidden; border: 1px solid #eee4e2; border-radius: 16px; background: #fff; }
     .project-dialog-gallery img { width: 100%; height: auto; max-height: 70vh; display: block; object-fit: contain; background: #f3f7fc; }
     .project-dialog-gallery figcaption { padding: 10px 14px; color: var(--muted); font-size: .8rem; }
@@ -250,14 +254,19 @@
       .project-info p { min-height: 0; }
       .project-dialog { width: calc(100% - 20px); max-height: 92vh; padding: 22px 16px; border-radius: 20px; }
       .project-dialog-gallery { gap: 12px; }
+      .project-dialog-gallery.is-dense { grid-template-columns: 1fr; }
       .project-dialog-gallery figcaption { padding: 9px 11px; }
       .skills-layout { gap: 22px; }
       .skill-list { gap: 9px; }
       .skill { padding: 12px 10px; font-size: .79rem; }
-      .contact { padding: 72px 0; }
+      .contact { min-height: calc(100vh - 100px); min-height: calc(100svh - 100px); display: grid; align-items: center; padding: 72px 0; }
+      .contact-links .button { min-height: 44px; padding-inline: 14px; font-size: .82rem; }
       .contact-sparkle.one { left: 0; }
       .contact-sparkle.two { right: 0; }
       .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 650px) and (max-height: 700px) {
+      .contact { min-height: 0; display: block; padding-bottom: 0; }
     }
   </style>
 </head>
@@ -361,6 +370,7 @@
             </div>
             <div class="project-info">
               <h3>HRIS — Capstone Project</h3>
+              <span class="project-status">Masih dalam pengerjaan</span>
               <p>Proyek full-stack HRIS dengan fitur lowongan magang dan role intern, karyawan, HRD, serta manager. Aku berkontribusi di sisi frontend menggunakan Next.js 16, React 19, TypeScript, dan Tailwind CSS 4; backend-nya menggunakan NestJS 11, PostgreSQL, dan Prisma.</p>
               <div class="project-meta"><span class="project-tags">Frontend Developer · Next.js · React · TypeScript</span><div class="project-actions"><button class="project-details-trigger" type="button" data-project="hris-capstone">Lihat detail <span aria-hidden="true">&#x2197;&#xFE0E;</span></button><a class="project-link" href="https://github.com/HRIS-Capstone-app/HRIS-app.git" target="_blank" rel="noopener noreferrer" aria-label="Lihat repository HRIS Capstone di GitHub">&#x2197;&#xFE0E;</a></div></div>
             </div>
@@ -396,10 +406,10 @@
         <h2>Yuk ngobrol, siapa tahu cocok.</h2>
         <p>Aku terbuka untuk magang atau posisi junior web developer, terutama backend. Kirim saja email ya.</p>
         <div class="contact-links">
-          <button class="button button-primary" id="email-button" type="button" data-email="marshaamelinda07@gmail.com">Salin emailku <span aria-hidden="true">♡</span></button>
-          <a class="button button-quiet" href="mailto:marshaamelinda07@gmail.com">marshaamelinda07@gmail.com</a>
+          <button class="button button-primary" id="email-button" type="button" data-email="marshaamelinda07@gmail.com"> Salin email <span aria-hidden="true"></span></button>
+          <a class="button button-quiet" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=marshaamelinda07%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Kirim email ke Marsha Amelinda melalui Gmail">marshaamelinda07@gmail.com</a>
           <a class="button button-quiet" href="CV-Marsha-Amelinda.pdf" download="CV-Marsha-Amelinda.pdf">Unduh CV</a>
-          <a class="button button-quiet" href="https://github.com/marshamlln" target="_blank" rel="noopener noreferrer">GitHub @marshamlln <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+          <a class="button button-quiet" href="https://github.com/marshamlln" target="_blank" rel="noopener noreferrer" aria-label="GitHub Marsha Amelinda">GitHub <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
         </div>
       </div>
     </section>
@@ -410,6 +420,7 @@
         <div class="eyebrow">Detail proyek</div>
         <h2 id="project-dialog-title"></h2>
         <p class="project-dialog-role" id="project-dialog-role"></p>
+        <p class="project-dialog-status project-status" id="project-dialog-status" hidden></p>
         <p class="project-dialog-description" id="project-dialog-description"></p>
         <div class="project-dialog-tech" id="project-dialog-tech" aria-label="Teknologi proyek"></div>
       </div>
@@ -424,7 +435,6 @@
     </div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script>
     const menuToggle = document.querySelector(".menu-toggle");
     const navLinks = document.querySelector(".nav-links");
@@ -458,18 +468,24 @@
 
     document.querySelector("#email-button").addEventListener("click", async (event) => {
       const email = event.currentTarget.dataset.email;
+      if (!navigator.clipboard) {
+        showToast("Salin otomatis tidak tersedia. Salin alamat email yang tertera.");
+        return;
+      }
+
       try {
         await navigator.clipboard.writeText(email);
         showToast("Email berhasil disalin: " + email);
       } catch (error) {
-        window.location.href = "mailto:" + email;
-        showToast("Membuka aplikasi email kamu…");
+        if (!(error instanceof DOMException)) throw error;
+        showToast("Email tidak berhasil disalin. Coba salin alamat yang tertera.");
       }
     });
 
     const projectDialog = document.querySelector("#project-dialog");
     const projectDialogTitle = document.querySelector("#project-dialog-title");
     const projectDialogRole = document.querySelector("#project-dialog-role");
+    const projectDialogStatus = document.querySelector("#project-dialog-status");
     const projectDialogDescription = document.querySelector("#project-dialog-description");
     const projectDialogTech = document.querySelector("#project-dialog-tech");
     const projectDialogGallery = document.querySelector("#project-dialog-gallery");
@@ -491,12 +507,27 @@
         description: "HRIS untuk PT Inti Bumi Perkasa dengan halaman karyawan dan direktur sebagai super admin. Aku menangani backend, termasuk validasi absensi berdasarkan jarak dari koordinat kantor serta chatbot sederhana untuk pertanyaan seputar kantor.",
         technologies: ["Laravel", "PHP", "HRIS"],
         images: [
-          { src: "hris-ibp-interface.png", alt: "Halaman login HRIS IBP untuk PT Inti Bumi Perkasa", caption: "Halaman login HRIS IBP" }
+          { src: "hris-ibp/01-login.png", alt: "Halaman login HRIS IBP", caption: "Halaman login HRIS IBP" },
+          { src: "hris-ibp/02-dashboard.png", alt: "Dashboard HRIS IBP dengan ringkasan karyawan dan kehadiran", caption: "Dashboard utama" },
+          { src: "hris-ibp/03-profile.png", alt: "Halaman profil HRIS IBP dengan data pribadi disamarkan", caption: "Profil akun (data disamarkan)" },
+          { src: "hris-ibp/04-attendance-gps.png", alt: "Tampilan verifikasi absensi GPS dengan detail lokasi disamarkan", caption: "Verifikasi absensi berbasis lokasi" },
+          { src: "hris-ibp/05-attendance-qr.png", alt: "Tampilan absensi QR dengan alamat IP dan informasi lokasi disamarkan", caption: "Absensi melalui QR code" },
+          { src: "hris-ibp/06-attendance-management.png", alt: "Halaman pengelolaan absensi", caption: "Manajemen absensi" },
+          { src: "hris-ibp/07-daily-activities.png", alt: "Daftar kegiatan harian dengan identitas karyawan disamarkan", caption: "Kegiatan harian (data disamarkan)" },
+          { src: "hris-ibp/08-payroll-slip.png", alt: "Halaman slip gaji dengan detail nominal dan identitas disamarkan", caption: "Slip gaji (detail disamarkan)" },
+          { src: "hris-ibp/09-leave-management.png", alt: "Halaman manajemen cuti dengan data pemohon disamarkan", caption: "Manajemen cuti (data disamarkan)" },
+          { src: "hris-ibp/10-payroll-management.png", alt: "Halaman pengelolaan penggajian", caption: "Manajemen penggajian" },
+          { src: "hris-ibp/11-employee-management.png", alt: "Tabel karyawan dengan informasi identitas disamarkan", caption: "Manajemen karyawan (data disamarkan)" },
+          { src: "hris-ibp/12-divisions-and-positions.png", alt: "Daftar divisi dan jabatan pada HRIS IBP", caption: "Divisi dan jabatan" },
+          { src: "hris-ibp/13-user-management.png", alt: "Tabel pengguna dengan informasi akun disamarkan", caption: "Manajemen pengguna (data disamarkan)" },
+          { src: "hris-ibp/14-ai-knowledge.png", alt: "Pengaturan knowledge AI dengan konten internal disamarkan", caption: "Knowledge base AI (konten disamarkan)" },
+          { src: "hris-ibp/15-ai-chat.png", alt: "Percakapan chatbot HRIS dengan identitas disamarkan", caption: "Chatbot HRIS (identitas disamarkan)" }
         ]
       },
       "hris-capstone": {
         title: "HRIS — Capstone Project",
         role: "Frontend Developer · Full-stack project",
+        status: "Masih dalam pengerjaan",
         description: "Proyek full-stack HRIS dengan fitur lowongan magang dan role intern, karyawan, HRD, serta manager. Aku berkontribusi di frontend menggunakan Next.js 16, React 19, TypeScript, dan Tailwind CSS 4. Backend menggunakan NestJS 11, PostgreSQL, dan Prisma.",
         technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "NestJS 11", "PostgreSQL", "Prisma"],
         images: [
@@ -510,12 +541,15 @@
         const project = projectDetails[button.dataset.project];
         projectDialogTitle.textContent = project.title;
         projectDialogRole.textContent = project.role;
+        projectDialogStatus.textContent = project.status || "";
+        projectDialogStatus.hidden = !project.status;
         projectDialogDescription.textContent = project.description;
         projectDialogTech.replaceChildren(...project.technologies.map((technology) => {
           const tag = document.createElement("span");
           tag.textContent = technology;
           return tag;
         }));
+        projectDialogGallery.classList.toggle("is-dense", project.images.length > 4);
         projectDialogGallery.replaceChildren(...project.images.map((image) => {
           const figure = document.createElement("figure");
           const img = document.createElement("img");
