@@ -68,7 +68,8 @@
     }
     .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.2rem; font-weight: 700; }
-    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 13px; background: var(--blush); font-size: 1.15rem; }
+    .brand-mark { width: 36px; height: 36px; flex: 0 0 36px; overflow: hidden; border-radius: 50%; background: var(--mint); }
+    .brand-mark img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 38%; }
     .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: .9rem; }
     .nav-links a { transition: color .2s ease; }
     .nav-links a:hover, .nav-links a:focus-visible { color: var(--pink-dark); }
@@ -263,7 +264,7 @@
 <body>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Navigasi utama">
-      <a class="brand" href="#beranda" aria-label="Marsha Amelinda, ke beranda"><span class="brand-mark" aria-hidden="true">🐽</span> marsha amelinda<span style="color:var(--pink-dark)">.</span></a>
+      <a class="brand" href="#beranda" aria-label="Marsha Amelinda, ke beranda"><span class="brand-mark" aria-hidden="true"><img src="marsha-profile.jpg" alt="" decoding="async"></span> marsha amelinda<span style="color:var(--pink-dark)">.</span></a>
       <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-links">☰</button>
       <div class="nav-links" id="nav-links">
         <a href="#tentang">Tentang</a>
